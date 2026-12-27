@@ -697,16 +697,16 @@ html.theme-dark .resume-eye-dot {
   width: 268px;
   padding: 12px;
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.985);
+  border: 1px solid rgba(15, 23, 42, 0.14);
   backdrop-filter: blur(22px) saturate(180%);
   -webkit-backdrop-filter: blur(22px) saturate(180%);
-  box-shadow: 0 22px 54px rgba(15, 23, 42, 0.2);
+  box-shadow: 0 22px 54px rgba(15, 23, 42, 0.24);
   color: #0f172a;
   display: none;
   flex-direction: column;
   gap: 10px;
-  z-index: 99;
+  z-index: 200;
 }
 
 .resume-eye-panel.open {
@@ -715,10 +715,10 @@ html.theme-dark .resume-eye-dot {
 }
 
 html.theme-dark .resume-eye-panel {
-  background: rgba(15, 22, 36, 0.94);
-  border-color: rgba(255, 255, 255, 0.16);
-  color: #f1f5f9;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.62);
+  background: #0f172a;
+  border-color: rgba(148, 163, 184, 0.32);
+  color: #f8fafc;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78);
 }
 
 .eye-panel-head {
@@ -887,13 +887,14 @@ html.hr-concise-mode .cap-stage-title {
     bottom: 92px !important;
     top: auto !important;
     transform: none !important;
-    opacity: 0.94;
+    opacity: 1 !important;
   }
   .resume-eye-btn {
     width: 24px;
     height: 46px;
     border-radius: 14px 0 0 14px;
     border-right: 0;
+    opacity: 0.94;
   }
   .resume-eye-group {
     flex-direction: column;
