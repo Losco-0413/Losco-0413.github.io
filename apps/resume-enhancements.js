@@ -3,7 +3,7 @@
  * 1. 全站明暗主题切换（持久化 localStorage['resume_theme']）
  * 2. #capstone 术语 ⓘ 提示气泡（悬停/点击弹出，自适应视口，Esc/点击空白关闭）
  * 3. 可拖拽 + 明暗黑白互换 EyeTracker 导览挂件（复刻 EyeTrackerBot.tsx）
- * 4. 投递岗位视角高亮筛选（#galleryRoleFilter）与 HR 精简模式
+ * 4. 投递岗位视角高亮筛选（#galleryRoleFilter）与精简速览模式
  * 5. 全局复制 30 秒简介辅助
  */
 (function () {
@@ -24,7 +24,7 @@
 
   const ROLE_CONFIG = {
     all: {
-      hint: '展示全部 6 大作品，点击卡片右上按钮复制 30 秒简介，点击卡片直达下方交互实验室。',
+      hint: '展示全部 6 大作品，点击卡片左下按钮复制 30 秒简介，点击卡片直达下方交互实验室。',
     },
     da: {
       hint: '推荐重点查看：03 留存雷达、05 实验天平、06 薪资透镜（兼顾 01/02/04 业务洞察与指标分析）。',
@@ -72,7 +72,7 @@
       toast('暂未找到该项目简介');
       return;
     }
-    copyText(txt, ' 30 秒项目简介（可直接转发给主管/HR）');
+    copyText(txt, ' 30 秒项目简介（可直接分享或复述）');
   };
 
   // ---------- 1. 全站明暗主题切换 ----------
@@ -106,13 +106,13 @@
     }
   }
 
-  // ---------- 2. HR 精简模式 ----------
+  // ---------- 2. 精简速览模式 ----------
   function applyHrMode(on, persist) {
     const active = Boolean(on);
     document.documentElement.classList.toggle('hr-concise-mode', active);
     const btn = document.getElementById('eyeHrToggleBtn');
     if (btn) {
-      btn.textContent = active ? '✓ 精简模式' : 'HR 精简模式';
+      btn.textContent = active ? '✓ 精简速览' : '精简速览';
       btn.classList.toggle('active', active);
     }
     if (persist) {
@@ -318,7 +318,7 @@
         </div>
         <div class="eye-panel-toggles">
           <button type="button" class="eye-chip-btn" id="eyeThemeToggleBtn">☾ 暗黑模式</button>
-          <button type="button" class="eye-chip-btn" id="eyeHrToggleBtn">HR 精简模式</button>
+          <button type="button" class="eye-chip-btn" id="eyeHrToggleBtn">精简速览</button>
         </div>
         <div class="eye-section-label">直达 6 大项目交互区</div>
         <div class="eye-proj-grid">
@@ -561,7 +561,7 @@
       if (e.key === 'Escape' && panel.classList.contains('open')) closePanel();
     });
 
-    // 同步当前主题与 HR 精简模式状态
+    // 同步当前主题与精简速览模式状态
     applyTheme(document.documentElement.classList.contains('theme-dark'), false);
     let savedHr = false;
     try { savedHr = localStorage.getItem(HR_KEY) === '1'; } catch (_) {}

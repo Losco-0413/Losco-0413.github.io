@@ -837,7 +837,7 @@ html.theme-dark .eye-act-btn {
   border-color: rgba(255, 255, 255, 0.12);
 }
 
-/* ---------- 9. HR 精简模式（折叠冗长技术备注、高亮结论） ---------- */
+/* ---------- 9. 精简速览模式（折叠冗长技术备注、高亮结论） ---------- */
 html.hr-concise-mode .cap-stage-list,
 html.hr-concise-mode .skill-note,
 html.hr-concise-mode .lab-card-foot,
