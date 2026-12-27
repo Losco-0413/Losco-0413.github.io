@@ -3,15 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
   <title>黎浚宇 — 数据科学与大数据技术</title>
-  <meta name="description" content="黎浚宇个人简历宣传页 — Apple 极简滚动叙事风格，广州商学院数据科学与大数据技术本科生。" />
+  <meta name="description" content="黎浚宇个人简历与六大数仓交互作品集 — 广州商学院数据科学与大数据技术本科生。" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="canonical" href="https://losco-0413.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="黎浚宇 — 数据科学与大数据技术 · 六大作品集" />
+  <meta property="og:description" content="覆盖信用风控、地理选址、客户留存、实时监控、A/B 实验与应届薪酬洞察（122 项自动检测全过）。" />
+  <meta property="og:url" content="https://losco-0413.github.io/" />
+  <meta property="og:image" content="https://losco-0413.github.io/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="黎浚宇 — 数据科学与大数据技术" />
+  <meta name="twitter:description" content="六大数仓与风控交互作品集 · 122 项自动检测全过。" />
+  <meta name="twitter:image" content="https://losco-0413.github.io/og-cover.png" />
   <link rel="stylesheet" href="styles.css?v=7.1" />
   <link rel="stylesheet" href="liquid-glass.css?v=7.4" />
   <link rel="stylesheet" href="apps/portfolio-lab.css?v=1.4" />
   <link rel="stylesheet" href="apps/resume-enhancements.css?v=1.5" />
+  <style>
+    .skip-link{position:fixed;left:-9999px;top:12px;z-index:9999;padding:8px 16px;border-radius:999px;background:#0f172a;color:#fff;font-size:13px;font-weight:600;text-decoration:none}
+    .skip-link:focus{left:16px}
+  </style>
 </head>
 <body>
+  <a href="#manifesto" class="skip-link">跳到正文</a>
   <!-- Gemini 风格呼吸感流光背景画布 + 液态玻璃折射光球 -->
   <canvas id="geminiAuroraCanvas" class="gemini-aurora-canvas" aria-hidden="true"></canvas>
   <div class="liquid-ambient" aria-hidden="true">
@@ -166,7 +183,7 @@
                 <span class="kw-tag">工程实践</span>
               </div>
               <h3 class="kw-title">6 大可交互数据作品</h3>
-              <p class="kw-desc">从数据清洗到网页可视化独立完成，覆盖信贷评估、网点选址、客户留存、实时预警、实验对比与薪资洞察，98 项自动检测全通过。</p>
+              <p class="kw-desc">从数据清洗到网页可视化独立完成，覆盖信贷评估、网点选址、客户留存、实时预警、实验对比与薪资洞察，122 项自动检测全通过。</p>
             </article>
 
             <article class="keyword-card">
@@ -303,7 +320,7 @@
                 <p class="lab-panel-sub">贷款信用自动打分：用 52 万笔真实借贷记录评估违约风险、建议额度与利率</p>
               </div>
               <div class="lab-badges">
-                <span class="lab-badge coral">v2.8.0</span>
+                <span class="lab-badge coral">v2.9.0</span>
                 <span class="lab-badge green">pytest 23/23</span>
                 <span class="lab-badge blue">credit_dw · 10表</span>
               </div>
@@ -342,7 +359,7 @@
                 <p class="lab-panel-sub">银行新网点选址：结合 2026 高德地图与珠三角 9 市人口数据，找出最值得开点的位置</p>
               </div>
               <div class="lab-badges">
-                <span class="lab-badge lime">v2.3.0</span>
+                <span class="lab-badge lime">v2.4.0</span>
                 <span class="lab-badge green">pytest 26/26</span>
                 <span class="lab-badge blue">site_dw · 10表</span>
               </div>
@@ -379,7 +396,7 @@
               <div class="lab-badges">
                 <button type="button" class="lab-pill-btn active" data-retail-fx="CNY">¥ CNY</button>
                 <button type="button" class="lab-pill-btn" data-retail-fx="USD">$ USD</button>
-                <span class="lab-badge green">v2.2.0</span>
+                <span class="lab-badge green">v2.3.0</span>
                 <span class="lab-badge blue">pytest 19/19</span>
               </div>
             </div>
@@ -420,7 +437,7 @@
                 <button type="button" class="lab-pill-btn" data-ops-sc="normal">常规运营</button>
                 <button type="button" class="lab-pill-btn" data-ops-sc="flash_sale">大促 3×</button>
                 <button type="button" class="lab-pill-btn active" data-ops-sc="fault_refund">故障退单</button>
-                <span class="lab-badge blue">v2.2.0</span>
+                <span class="lab-badge blue">v2.3.0</span>
               </div>
             </div>
             <div class="lab-kpis" id="lab04Kpis"></div>
@@ -445,7 +462,7 @@
                 <p class="lab-panel-sub">网页改版效果评估：分析 47 万条用户行为，用 A/B 实验科学判断改版是否真能提高下单</p>
               </div>
               <div class="lab-badges">
-                <span class="lab-badge blue">v2.8.0</span>
+                <span class="lab-badge blue">v2.9.0</span>
                 <span class="lab-badge green">pytest 13/13</span>
                 <span class="lab-badge amber">诚实保留负结果</span>
               </div>
@@ -528,7 +545,7 @@
           <div class="metric-tile interactive-card fade-up">
             <div class="metric-big gradient-blue">6</div>
             <div class="metric-title">可交互大数据作品</div>
-            <div class="metric-sub">画廊与实验室 01–06 一一对应，98 项自动检测全过</div>
+            <div class="metric-sub">画廊与实验室 01–06 一一对应，122 项自动检测全过</div>
           </div>
           <div class="metric-tile interactive-card fade-up">
             <div class="metric-big gradient-purple">108W</div>
@@ -702,7 +719,7 @@
   <!-- 轻提示 Toast -->
   <div class="apple-toast" id="appleToast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=8.8"></script>
+  <script src="app.js?v=8.9"></script>
   <script src="apps/echarts.min.js" defer></script>
   <script src="apps/data-bundle.js?v=1.0" defer></script>
   <script src="apps/portfolio-lab.js?v=1.3" defer></script>
