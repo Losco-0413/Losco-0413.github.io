@@ -68,7 +68,8 @@ html.theme-dark .liquid-orb {
 /* 顶部导航暗黑态（兼容 bilal-glass.js WebGL2 就绪态与回退毛玻璃态） */
 html.theme-dark .apple-nav-inner,
 html.theme-dark .apple-nav-inner.lg26-adaptive-dark {
-  background: linear-gradient(145deg, rgba(19, 26, 42, 0.82), rgba(11, 16, 28, 0.72)) !important;
+  background-color: rgba(15, 22, 36, 0.84) !important;
+  background-image: linear-gradient(145deg, rgba(19, 26, 42, 0.82), rgba(11, 16, 28, 0.72)) !important;
   border-color: rgba(255, 255, 255, 0.16) !important;
   box-shadow:
     0 18px 42px rgba(0, 0, 0, 0.48),
@@ -76,7 +77,8 @@ html.theme-dark .apple-nav-inner.lg26-adaptive-dark {
 }
 
 html.theme-dark .apple-nav-inner[data-glass-ready] {
-  background: linear-gradient(145deg, rgba(15, 22, 36, 0.62), rgba(10, 15, 26, 0.5)) !important;
+  background-color: rgba(15, 22, 36, 0.72) !important;
+  background-image: linear-gradient(145deg, rgba(15, 22, 36, 0.62), rgba(10, 15, 26, 0.5)) !important;
   border-color: rgba(255, 255, 255, 0.16) !important;
 }
 
@@ -98,9 +100,20 @@ html.theme-dark .apple-nav-inner[data-glass-ready].lg26-adaptive-dark .nav-item.
   background: transparent !important;
 }
 
+/* 关键修复：bilal-glass.js 滑动 WebGL2 透镜会提取 .bilal-nav-hl 的 RGB 通道（丢弃 alpha）；
+   此前使用 rgba(255,255,255,0.15) 会让透镜按纯白 #FFFFFF 渲染导致切换闪白。
+   改为实色深青灰 rgb(48, 56, 72) 等效色，静止与滑动过渡均保持深色玻璃质感、零白闪。 */
 html.theme-dark .bilal-nav-hl {
-  background: rgba(255, 255, 255, 0.15) !important;
+  background-color: rgba(48, 56, 72, 0.86) !important;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22) !important;
+}
+
+html.theme-dark .lg26-lens {
+  background: radial-gradient(120% 100% at 30% 15%, rgba(56, 68, 92, 0.88), rgba(30, 41, 59, 0.78) 100%) !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.36),
+    inset 0 1px 1px rgba(255, 255, 255, 0.28) !important;
 }
 
 html.theme-dark .nav-pill-btn.primary {
