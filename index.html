@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>黎浚宇 — 数据科学与大数据技术</title>
+  <meta name="description" content="黎浚宇个人简历宣传页 — Apple 极简滚动叙事风格，广州商学院数据科学与大数据技术本科生。" />
+  <link rel="stylesheet" href="styles.css?v=7.1" />
+  <link rel="stylesheet" href="liquid-glass.css?v=7.4" />
+  <link rel="stylesheet" href="apps/portfolio-lab.css?v=1.4" />
+  <link rel="stylesheet" href="apps/resume-enhancements.css?v=1.5" />
+</head>
+<body>
+  <!-- Gemini 风格呼吸感流光背景画布 + 液态玻璃折射光球 -->
+  <canvas id="geminiAuroraCanvas" class="gemini-aurora-canvas" aria-hidden="true"></canvas>
+  <div class="liquid-ambient" aria-hidden="true">
+    <span class="liquid-orb orb-1"></span>
+    <span class="liquid-orb orb-2"></span>
+    <span class="liquid-orb orb-3"></span>
+    <span class="liquid-orb orb-4"></span>
+  </div>
+
+  <!-- Apple 风格顶部液态玻璃悬浮胶囊导航栏 -->
+  <header class="apple-nav" id="appleNav">
+    <div class="apple-nav-inner">
+      <a href="#hero" class="nav-brand">黎浚宇</a>
+      <nav class="nav-menu" aria-label="章节导航">
+        <a href="#manifesto" class="nav-item">理念</a>
+        <a href="#capstone" class="nav-item">毕业设计</a>
+        <a href="#gallery" class="nav-item">项目画廊</a>
+        <a href="#lab" class="nav-item">交互实验室</a>
+        <a href="#specs" class="nav-item">技能与学历</a>
+        <a href="#campus" class="nav-item">校园经历</a>
+        <a href="#contact" class="nav-item">联系</a>
+      </nav>
+      <div class="nav-cta-group">
+        <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-label="切换明暗主题" aria-pressed="false" title="切换为暗黑模式">
+          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <a href="resume.pdf" download="黎浚宇_个人简历.pdf" class="nav-pill-btn" title="下载个人简历 PDF">导出 PDF</a>
+        <a href="#contact" class="nav-pill-btn primary">联系我</a>
+      </div>
+    </div>
+    <!-- 顶部极细滚动进度条 -->
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== CHAPTER 1: KEYNOTE HERO（大师级双栏视差开场） ==================== -->
+    <section id="hero" class="hero-track">
+      <div class="hero-sticky">
+        <div class="hero-content" id="heroContent">
+          <!-- 左栏：超大标题 + 个人定位介绍 + CTA + 4 张参数亮点卡 -->
+          <div class="hero-copy" id="heroCopy">
+            <p class="hero-kicker hero-enter" style="--d:0ms">DATA SCIENCE &amp; BIG DATA · CLASS OF 2027</p>
+            <h1 class="hero-title hero-signature-title hero-enter" id="heroTitle" style="--d:80ms">
+              <span class="sig-bracket sig-tl" aria-hidden="true"></span>
+              黎浚宇
+              <span class="sig-bracket sig-br" aria-hidden="true"></span>
+            </h1>
+            <p class="hero-subtitle hero-enter" style="--d:160ms">
+              <span class="subtitle-gradient">从数仓分层，</span><br />
+              到一屏洞察。
+            </p>
+            <p class="hero-intro hero-enter" id="heroIntro" style="--d:240ms">
+              广州商学院<strong>数据科学与大数据技术</strong>本科生，熟悉 <strong>Python · SQL · Hadoop · Spark · Hive · HBase</strong>；独立打造 <strong>6 大可交互大数据作品</strong>（<strong>信贷标尺</strong>、<strong>网点罗盘</strong>、<strong>留存雷达</strong>、<strong>交易哨兵</strong>、<strong>实验天平</strong>及毕业设计<strong>薪资透镜</strong>），兼任<strong>校园电影社部长</strong>，统筹抖音新媒体运营与校级大型文体活动。
+            </p>
+
+            <div class="hero-cta-row hero-enter" style="--d:320ms">
+              <a href="#lab" class="hero-btn primary">体验 6 大项目 ›</a>
+              <a href="#capstone" class="hero-btn secondary">查看毕业设计</a>
+            </div>
+
+            <div class="hero-highlights hero-enter" id="heroHighlights" style="--d:400ms">
+              <a href="#lab" onclick="window.openPortfolioProject&&window.openPortfolioProject('paylens')" class="hl-card" title="36,175 条历史真实档案 + 103,954 条 Mendeley 应届研究库（双库严格分治）">
+                <div class="hl-num">14W+</div>
+                <div class="hl-label">双库真实招聘样本</div>
+              </a>
+              <a href="#lab" onclick="window.openPortfolioProject&&window.openPortfolioProject('paylens')" class="hl-card" title="薪资透镜 v8.4：离线单文件 + Flask/Spring Boot 双后端在线增强">
+                <div class="hl-num">v8.4</div>
+                <div class="hl-label">毕设旗舰单文件</div>
+              </a>
+              <a href="#lab" class="hl-card" title="同页切换体验 5 大大数据数仓 + 毕业设计">
+                <div class="hl-num">6 大</div>
+                <div class="hl-label">可交互数仓作品</div>
+              </a>
+              <a href="#campus" class="hl-card" title="查看校园电影社经历">
+                <div class="hl-num">部长</div>
+                <div class="hl-label">电影社运营与统筹</div>
+              </a>
+            </div>
+          </div>
+
+          <!-- 右栏：Apple 产品级钛金属描边立体人像舞台 -->
+          <div class="hero-visual" id="heroVisual">
+            <div class="hero-aura" id="heroAura" aria-hidden="true"></div>
+            <div class="titanium-stage" id="titaniumStage">
+              <div class="titanium-frame">
+                <img src="avatar.jpg" alt="黎浚宇" class="titanium-portrait" />
+              </div>
+            </div>
+            <div class="floating-edu-badge">
+              <span class="badge-dot"></span>
+              <span>广州商学院 · 2023—2027</span>
+            </div>
+            <p class="hero-meta-line">22 岁 · 现居广州 · CET-4 · 普通话二级乙等</p>
+          </div>
+        </div>
+
+        <div class="scroll-cue" id="scrollCue">
+          <span>向下滑动</span>
+          <div class="scroll-mouse">
+            <span class="scroll-wheel"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 2: 滚动逐条弹出词条（深色钛金属延续章） ==================== -->
+    <section id="manifesto" class="manifesto-track dark-flow-section">
+      <div class="manifesto-sticky">
+        <div class="manifesto-inner">
+          <div class="manifesto-head">
+            <div>
+              <span class="section-kicker blue">ABOUT ME · 核心名片</span>
+              <h2 class="manifesto-heading">理性工程力，<span class="muted-line">遇上全局统筹力。</span></h2>
+            </div>
+            <span class="manifesto-counter" id="manifestoCounter">01 / 06</span>
+          </div>
+
+          <div class="keyword-grid" id="keywordGrid">
+            <article class="keyword-card">
+              <div class="kw-top">
+                <span class="kw-num">01</span>
+                <span class="kw-tag">专业背景</span>
+              </div>
+              <h3 class="kw-title">数据科学与大数据技术</h3>
+              <p class="kw-desc">广州商学院 2027 届本科，夯实统计、数据库与分布式计算专业根基。</p>
+            </article>
+
+            <article class="keyword-card">
+              <div class="kw-top">
+                <span class="kw-num">02</span>
+                <span class="kw-tag">核心语言</span>
+              </div>
+              <h3 class="kw-title">Python &amp; SQL 实战</h3>
+              <p class="kw-desc">熟练 Python 数据处理与机器学习开发，精通 SQL 复杂查询与高效提数。</p>
+            </article>
+
+            <article class="keyword-card">
+              <div class="kw-top">
+                <span class="kw-num">03</span>
+                <span class="kw-tag">大数据生态</span>
+              </div>
+              <h3 class="kw-title">Hadoop · Spark · Hive · HBase</h3>
+              <p class="kw-desc">掌握分布式存储、分层数仓建模与海量数据查询分析技术。</p>
+            </article>
+
+            <article class="keyword-card">
+              <div class="kw-top">
+                <span class="kw-num">04</span>
+                <span class="kw-tag">工程实践</span>
+              </div>
+              <h3 class="kw-title">6 大可交互数据作品</h3>
+              <p class="kw-desc">从数据清洗到网页可视化独立完成，覆盖信贷评估、网点选址、客户留存、实时预警、实验对比与薪资洞察，93 项自动检测全通过。</p>
+            </article>
+
+            <article class="keyword-card">
+              <div class="kw-top">
+                <span class="kw-num">05</span>
+                <span class="kw-tag">校园统筹</span>
+              </div>
+              <h3 class="kw-title">电影社部长 · 新媒体与活动</h3>
+              <p class="kw-desc">运营学校抖音账号，统筹迎新、运动会、元旦晚会等大型文体活动。</p>
+            </article>
+
+            <article class="keyword-card">
+              <div class="kw-top">
+                <span class="kw-num">06</span>
+                <span class="kw-tag">个人特质</span>
+              </div>
+              <h3 class="kw-title">高压力下冷静专注</h3>
+              <p class="kw-desc">擅长沟通与团队协作，思维敏捷，保持主动学习新技术的习惯。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 3: 毕业设计滚动叙事舞台（深色科技延续章） ==================== -->
+    <section id="capstone" class="capstone-track dark-flow-section-2">
+      <div class="capstone-sticky">
+        <div class="capstone-header">
+          <span class="section-kicker blue">CAPSTONE PROJECT · V8.4 · 毕业设计</span>
+          <h2 class="capstone-heading">薪资透镜 PayLens — 基于 Spark 与 Hive 的应届生招聘薪酬洞察系统</h2>
+        </div>
+
+        <!-- 移动端专属：原生横向吸附滑动卡片 + 顶部分段胶囊（桌面端自动隐藏） -->
+        <div class="capstone-mobile-wrap" id="capstoneMobileWrap">
+          <div class="cap-mobile-tabs" id="capMobileTabs" role="tablist" aria-label="毕业设计阶段切换"></div>
+          <div class="cap-mobile-viewport" id="capMobileViewport">
+            <div class="cap-mobile-rail" id="capMobileRail"></div>
+          </div>
+        </div>
+
+        <div class="capstone-stage">
+          <!-- 左侧：随滚动自动切换的文字叙事 -->
+          <div class="capstone-copy-col">
+            <div class="stage-step-indicator">
+              <span class="step-num" id="stageCounter">01</span>
+              <span class="step-divider">/ 05</span>
+              <span class="step-hint">下滑或点击下方进度条切换</span>
+            </div>
+
+            <div class="capstone-copy-box" id="capstoneCopyBox">
+              <!-- 由 app.js 根据滚动进度动态切换 -->
+            </div>
+
+            <div class="stage-dots" id="stageDots" aria-label="毕业设计阶段进度">
+              <button class="stage-dot active" data-step="0" aria-label="阶段 1"></button>
+              <button class="stage-dot" data-step="1" aria-label="阶段 2"></button>
+              <button class="stage-dot" data-step="2" aria-label="阶段 3"></button>
+              <button class="stage-dot" data-step="3" aria-label="阶段 4"></button>
+              <button class="stage-dot" data-step="4" aria-label="阶段 5"></button>
+            </div>
+          </div>
+
+          <!-- 右侧：苹果风格悬浮屏幕展示区（随滚动实时变形） -->
+          <div class="capstone-visual-col">
+            <div class="mac-window">
+              <div class="mac-toolbar">
+                <span class="mac-dot red"></span>
+                <span class="mac-dot yellow"></span>
+                <span class="mac-dot green"></span>
+                <span class="mac-title" id="macWindowTitle">etl_warehouse.py — Spark Pipeline</span>
+              </div>
+              <div class="mac-screen" id="macScreen">
+                <!-- 由 app.js 根据当前滚动阶段渲染视觉画面 -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 4: 滚动驱动横向项目画廊 ==================== -->
+    <section id="gallery" class="gallery-track dark-flow-section">
+      <div class="gallery-sticky">
+        <div class="gallery-head">
+          <div>
+            <span class="section-kicker blue">SELECTED WORKS · 2023 — 2027</span>
+            <h2 class="gallery-title">六大数仓作品，<br /><span class="muted-line">与下方交互实验室一一对应。</span></h2>
+          </div>
+          <div class="gallery-counter">
+            <span id="galleryProgressText">01 / 06</span>
+          </div>
+        </div>
+
+        <div class="role-filter-bar" id="galleryRoleFilter" aria-label="按投递岗位视角高亮作品">
+          <div class="role-filter-pills">
+            <button type="button" class="role-pill active" data-role="all">全部作品 (6)</button>
+            <button type="button" class="role-pill" data-role="da">数分 · 商分</button>
+            <button type="button" class="role-pill" data-role="risk">风控 · 金融</button>
+            <button type="button" class="role-pill" data-role="de">数据工程 · 实时</button>
+          </div>
+          <span class="role-filter-hint" id="roleFilterHint"></span>
+        </div>
+
+        <div class="gallery-viewport">
+          <div class="gallery-rail" id="galleryRail">
+            <!-- 由 app.js 注入 6 张项目卡片（01–06 对应下方 #lab） -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 4.5: 六大项目统一交互实验室（纯静态快照 + 毕设单文件懒加载） ==================== -->
+    <section id="lab" class="lab-section dark-flow-section-2">
+      <div class="apple-container">
+        <div class="lab-head">
+          <div>
+            <span class="section-kicker blue">INTERACTIVE LAB · 6 LIVE DEMOS</span>
+            <h2 class="lab-heading">六大项目分区，<span class="muted-line">同页直达体验。</span></h2>
+          </div>
+          <span class="lab-sub-pill">
+            <span class="dot"></span>
+            <span>纯静态快照实时计算 · 零服务器延迟（完整 FastAPI/Spark 源码见归档包）</span>
+          </span>
+        </div>
+
+        <div class="lab-tabs" id="labTabs" role="tablist" aria-label="切换项目分区"></div>
+
+        <div class="lab-shell" id="labShell" style="--lab-accent:#E85D3F">
+          <!-- 01 银行信用评分卡风控 -->
+          <div class="lab-panel active" data-lab-panel="credit">
+            <div class="lab-panel-head">
+              <div>
+                <h3 class="lab-panel-title">01 · 信贷标尺 CreditRuler</h3>
+                <p class="lab-panel-sub">贷款信用自动打分：用 52 万笔真实借贷记录评估违约风险、建议额度与利率</p>
+              </div>
+              <div class="lab-badges">
+                <span class="lab-badge coral">v2.7.0</span>
+                <span class="lab-badge green">pytest 23/23</span>
+                <span class="lab-badge blue">credit_dw · 10表</span>
+              </div>
+            </div>
+            <div class="lab-kpis" id="lab01Kpis"></div>
+            <div class="lab-grid-7-5">
+              <div class="lab-card">
+                <div class="lab-card-head">
+                  <h4 class="lab-card-title">实时 WOE 评分试算与风险定价（纯前端规则引擎）</h4>
+                  <div class="lab-pills">
+                    <button type="button" class="lab-pill-btn" data-credit-preset="good">稳健客群</button>
+                    <button type="button" class="lab-pill-btn" data-credit-preset="mid">边缘客群</button>
+                    <button type="button" class="lab-pill-btn" data-credit-preset="bad">高危客群</button>
+                  </div>
+                </div>
+                <div id="lab01Controls"></div>
+                <div id="lab01ScoreBox" style="display:flex;flex-direction:column;gap:10px"></div>
+                <div class="lab-card-foot">口径说明：使用后端真实导出的 6 项高 IV 特征 WOE 分值与 scale 参数实时计算，APR 与额度为教学演示规则；完整 11 项精评/批量 CSV 打分见桌面归档包。</div>
+              </div>
+              <div class="lab-card">
+                <div class="lab-card-head">
+                  <h4 class="lab-card-title">真月度评分 PSI 与实际违约率走势</h4>
+                  <span class="lab-badge green">全部月 &lt; 0.10 稳定</span>
+                </div>
+                <div id="lab01PsiChart" class="lab-chart tall"></div>
+                <div class="lab-card-foot">2019-12 ~ 2020-10 共 11 个月真实 OOT 监控序列。</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 02 珠三角银行智能选址 -->
+          <div class="lab-panel" data-lab-panel="site">
+            <div class="lab-panel-head">
+              <div>
+                <h3 class="lab-panel-title">02 · 网点罗盘 SiteCompass</h3>
+                <p class="lab-panel-sub">银行新网点选址：结合 2026 高德地图与珠三角 9 市人口数据，找出最值得开点的位置</p>
+              </div>
+              <div class="lab-badges">
+                <span class="lab-badge lime">v2.2.0</span>
+                <span class="lab-badge green">pytest 25/25</span>
+                <span class="lab-badge blue">site_dw · 10表</span>
+              </div>
+            </div>
+            <div class="lab-kpis" id="lab02Kpis"></div>
+            <div class="lab-pills" id="lab02CityPills"></div>
+            <div class="lab-grid-7-5">
+              <div class="lab-card">
+                <div class="lab-card-head">
+                  <h4 class="lab-card-title">珠三角 9 市横向投资决策气泡矩阵（点击气泡切换城市）</h4>
+                  <span class="lab-badge lime">气泡 = 七普人口</span>
+                </div>
+                <div id="lab02BubbleChart" class="lab-chart tall"></div>
+                <div class="lab-card-foot">X 轴：每 10 万人口银行样本密度｜Y 轴：城市平均供需缺口指数。</div>
+              </div>
+              <div class="lab-card">
+                <div class="lab-card-head">
+                  <h4 class="lab-card-title" id="lab02CityTitle">Top-5 综合网点候选</h4>
+                  <span class="lab-badge blue">WGS-84→GCJ-02/BD-09</span>
+                </div>
+                <div id="lab02SiteList" class="lab-site-list"></div>
+                <div class="lab-card-foot">点击高德/百度/腾讯链接直达官方网页版精准标点（零偏移换算）。</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 03 百万级交易客户分层与流失 -->
+          <div class="lab-panel" data-lab-panel="retail">
+            <div class="lab-panel-head">
+              <div>
+                <h3 class="lab-panel-title">03 · 留存雷达 RetainRadar</h3>
+                <p class="lab-panel-sub">电商老客防流失：从 106 万条订单识别 8 类客群、追踪复购热力图并测算召回效果</p>
+              </div>
+              <div class="lab-badges">
+                <button type="button" class="lab-pill-btn active" data-retail-fx="CNY">¥ CNY</button>
+                <button type="button" class="lab-pill-btn" data-retail-fx="USD">$ USD</button>
+                <span class="lab-badge green">v2.1.0</span>
+                <span class="lab-badge blue">pytest 17/17</span>
+              </div>
+            </div>
+            <div class="lab-kpis" id="lab03Kpis"></div>
+            <div class="lab-grid-5-7">
+              <div class="lab-card">
+                <div class="lab-card-head">
+                  <h4 class="lab-card-title">RFM 8 类客群营收贡献占比</h4>
+                </div>
+                <div id="lab03RfmChart" class="lab-chart short"></div>
+                <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:12px;display:flex;flex-direction:column;gap:10px">
+                  <h4 class="lab-card-title">LR What-If 挽留干预模拟（真实模型权重）</h4>
+                  <div class="lab-slider-row"><span>缩短未购天数</span><input id="lab03RecencySlider" type="range" min="-90" max="0" step="5" value="-30" /><span class="lab-slider-val" id="lab03RecencyVal">-30 天</span></div>
+                  <div class="lab-slider-row"><span>促成额外下单</span><input id="lab03OrdersSlider" type="range" min="0" max="10" step="1" value="2" /><span class="lab-slider-val" id="lab03OrdersVal">+2 单</span></div>
+                  <div id="lab03WhatIfResult"></div>
+                </div>
+                <div class="lab-card-foot">模型特征敏感性模拟，非因果承诺。</div>
+              </div>
+              <div class="lab-card">
+                <div class="lab-card-head">
+                  <h4 class="lab-card-title">真实 Cohort 首购月度留存热力矩阵（M0 ~ M9）</h4>
+                  <span class="lab-badge green">25 群组预聚合</span>
+                </div>
+                <div id="lab03CohortWrap" style="overflow-x:auto"></div>
+                <div class="lab-card-foot">源自真实 dwd_valid_txns + 退单冲销；色块越深代表当月复购留存率越高。</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 04 电商实时交易流监控 -->
+          <div class="lab-panel" data-lab-panel="ops">
+            <div class="lab-panel-head">
+              <div>
+                <h3 class="lab-panel-title">04 · 交易哨兵 StreamGuard</h3>
+                <p class="lab-panel-sub">电商实时异常监控：动态盯紧成交与退单变化，在线调灵敏度避免误报并记录处理进度</p>
+              </div>
+              <div class="lab-badges">
+                <button type="button" class="lab-pill-btn" data-ops-sc="normal">常规运营</button>
+                <button type="button" class="lab-pill-btn" data-ops-sc="flash_sale">大促 3×</button>
+                <button type="button" class="lab-pill-btn active" data-ops-sc="fault_refund">故障退单</button>
+                <span class="lab-badge blue">v2.1.0</span>
+              </div>
+            </div>
+            <div class="lab-kpis" id="lab04Kpis"></div>
+            <div class="lab-card">
+              <div class="lab-card-head">
+                <h4 class="lab-card-title">EWMA 实时曲线与呼吸发光告警点（在线调优 k·σ 与冷却窗口）</h4>
+                <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+                  <div class="lab-slider-row" style="grid-template-columns:64px 120px 44px"><span>敏感度</span><input id="lab04SigmaSlider" type="range" min="2" max="4" step="0.1" value="3.0" /><span class="lab-slider-val" id="lab04SigmaVal">3.0 σ</span></div>
+                  <div class="lab-slider-row" style="grid-template-columns:64px 120px 56px"><span>静音期</span><input id="lab04CoolSlider" type="range" min="0" max="60" step="5" value="10" /><span class="lab-slider-val" id="lab04CoolVal">10 分钟</span></div>
+                </div>
+              </div>
+              <div id="lab04EwmaChart" class="lab-chart tall"></div>
+              <div class="lab-card-foot">拖动 k·σ 或静音冷却期立即在真实 5 分钟窗口序列上重算琥珀（尖峰）/玫红（骤降）发光告警点。</div>
+            </div>
+          </div>
+
+          <!-- 05 点击流与 A/B 实验 -->
+          <div class="lab-panel" data-lab-panel="clickstream">
+            <div class="lab-panel-head">
+              <div>
+                <h3 class="lab-panel-title">05 · 实验天平 LabScale</h3>
+                <p class="lab-panel-sub">网页改版效果评估：分析 47 万条用户行为，用 A/B 实验科学判断改版是否真能提高下单</p>
+              </div>
+              <div class="lab-badges">
+                <span class="lab-badge blue">v2.7.0</span>
+                <span class="lab-badge green">pytest 12/12</span>
+                <span class="lab-badge amber">诚实保留负结果</span>
+              </div>
+            </div>
+            <div class="lab-kpis" id="lab05Kpis"></div>
+            <div class="lab-grid-2">
+              <div class="lab-card">
+                <div class="lab-card-head">
+                  <h4 class="lab-card-title">Peeking Trap 偷看 p 值陷阱（实时蒙特卡洛）</h4>
+                  <select id="lab05AlphaSel" class="lab-select">
+                    <option value="0.01">α = 1%</option>
+                    <option value="0.05" selected>α = 5%</option>
+                    <option value="0.1">α = 10%</option>
+                  </select>
+                </div>
+                <div class="lab-slider-row"><span>偷看次数上限</span><input id="lab05PeeksSlider" type="range" min="1" max="20" step="1" value="10" /><span class="lab-slider-val" id="lab05PeeksVal">10 次</span></div>
+                <div id="lab05PeekChart" class="lab-chart short"></div>
+                <div id="lab05PeekSummary" class="lab-card-foot" style="color:rgba(245,245,247,0.82)"></div>
+              </div>
+              <div class="lab-card">
+                <div class="lab-card-head">
+                  <h4 class="lab-card-title">真实 5 层点击流转化漏斗</h4>
+                </div>
+                <div id="lab05FunnelChart" class="lab-chart short"></div>
+                <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:10px;display:flex;flex-direction:column;gap:8px">
+                  <div style="display:flex;justify-content:space-between;align-items:center">
+                    <h4 class="lab-card-title">在线双样本 Z 检验计算器</h4>
+                    <button type="button" class="lab-pill-btn active" id="lab05EvalBtn">重新验算</button>
+                  </div>
+                  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px">
+                    <label style="font-size:10px;color:#94a3b8">对照 N<input id="lab05Nc" class="lab-input" style="width:100%" type="number" value="145274" /></label>
+                    <label style="font-size:10px;color:#94a3b8">对照转化<input id="lab05Xc" class="lab-input" style="width:100%" type="number" value="17489" /></label>
+                    <label style="font-size:10px;color:#94a3b8">实验 N<input id="lab05Nt" class="lab-input" style="width:100%" type="number" value="145310" /></label>
+                    <label style="font-size:10px;color:#94a3b8">实验转化<input id="lab05Xt" class="lab-input" style="width:100%" type="number" value="17264" /></label>
+                  </div>
+                  <div id="lab05ZResult" class="lab-card-foot" style="color:#f1f5f9"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 06 毕业设计《薪资透镜》完整单文件懒加载 -->
+          <div class="lab-panel" data-lab-panel="paylens">
+            <div class="lab-panel-head">
+              <div>
+                <h3 class="lab-panel-title">06 · 薪资透镜 PayLens（毕业设计完整版）</h3>
+                <p class="lab-panel-sub">应届生薪酬查询：14 万条真实招聘数据，支持本地传简历估薪资、对比两份 Offer 实际结余</p>
+              </div>
+              <div class="lab-badges">
+                <span class="lab-badge blue">v8.4.0</span>
+                <a class="lab-launch-btn" style="padding:7px 14px;font-size:12px" href="apps/paylens.html" target="_blank" rel="noopener noreferrer">新标签全屏打开 ↗</a>
+              </div>
+            </div>
+            <div class="lab-iframe-wrap">
+              <div class="lab-iframe-placeholder" id="lab06Placeholder">
+                <div style="font-size:20px;font-weight:700">正在按需加载《薪资透镜》完整单文件...</div>
+                <p style="max-width:460px;font-size:12.5px;color:rgba(245,245,247,0.68);margin:0">为保证简历首屏极速打开，完整版交互报告（约 17 MB，Gzip/Brotli 压缩后数 MB）仅在切换到本分区时按需加载。如未自动开始，可点击下方按钮。</p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+                  <button type="button" class="lab-launch-btn" id="lab06LoadBtn">立即加载体验</button>
+                  <a class="lab-launch-btn ghost" href="apps/paylens.html" target="_blank" rel="noopener noreferrer">新标签全屏打开 ↗</a>
+                </div>
+              </div>
+              <iframe id="lab06Iframe" data-src="apps/paylens.html" title="毕业设计 · 薪资透镜 PayLens" loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 5: 苹果芯片参数风 · 技能与学历 ==================== -->
+    <section id="specs" class="specs-section dark-flow-section-2">
+      <div class="apple-container">
+        <div class="specs-intro fade-up">
+          <span class="section-kicker blue">CAPABILITIES &amp; EDUCATION</span>
+          <h2 class="specs-headline">扎实底座，<br /><span class="muted-line">全链路数据实力。</span></h2>
+        </div>
+
+        <!-- 四个超大数字亮点（Apple Pro 参数风） -->
+        <div class="big-metrics-grid">
+          <div class="metric-tile interactive-card fade-up">
+            <div class="metric-big gradient-blue">6</div>
+            <div class="metric-title">可交互大数据作品</div>
+            <div class="metric-sub">画廊与实验室 01–06 一一对应，93 项自动检测全过</div>
+          </div>
+          <div class="metric-tile interactive-card fade-up">
+            <div class="metric-big gradient-purple">108W</div>
+            <div class="metric-title">毕设百万级 Spark 压测</div>
+            <div class="metric-sub">主库 3.62W + 应届库 10.4W 严格分治，10× 扩容耗时仅 2.42×</div>
+          </div>
+          <div class="metric-tile interactive-card fade-up">
+            <div class="metric-big gradient-teal">6+</div>
+            <div class="metric-title">全栈大数据与工程技术栈</div>
+            <div class="metric-sub">PySpark · Hive · HBase · FastAPI · React 19 · ECharts</div>
+          </div>
+          <div class="metric-tile interactive-card fade-up">
+            <div class="metric-big gradient-silver">2027</div>
+            <div class="metric-title">广州商学院 · 本科</div>
+            <div class="metric-sub">大学英语四级 (CET-4) · 普通话二级乙等</div>
+          </div>
+        </div>
+
+        <!-- 技能卡 + 教育与主修课程（严格等高底边对齐） -->
+        <div class="specs-two-col">
+          <div class="apple-card specs-left-card interactive-card fade-up">
+            <div class="specs-card-head">
+              <div>
+                <h3 class="apple-card-title">专业技能矩阵</h3>
+                <p class="apple-card-desc" style="margin-bottom:0">按「能做什么产出」与掌握层级划分，不再使用主观百分比。</p>
+              </div>
+              <span class="tier-legend"><span>● 5 格满级</span></span>
+            </div>
+            <div class="skill-bento-grid" id="appleSkillList">
+              <!-- 由 app.js 动态渲染能力分级卡片 -->
+            </div>
+          </div>
+
+          <div class="specs-side-stack">
+            <div class="apple-card interactive-card fade-up">
+              <span class="card-badge">2023 — 2027</span>
+              <h3 class="apple-card-title">广州商学院</h3>
+              <p class="apple-card-lead">数据科学与大数据技术 · 本科</p>
+              <div class="cert-chips">
+                <span class="cert-chip">大学英语四级 (CET-4)</span>
+                <span class="cert-chip">普通话二级乙等</span>
+              </div>
+            </div>
+
+            <div class="apple-card interactive-card fade-up">
+              <h3 class="apple-card-title">主修核心课程</h3>
+              <div class="course-pills">
+                <span>Linux 操作系统与应用</span>
+                <span>Python 程序设计</span>
+                <span>Scala 开发技术</span>
+                <span>数据采集与预处理技术</span>
+                <span>HBase 数据存储</span>
+                <span>数据库原理与应用</span>
+                <span>应用统计学与 R 语言</span>
+                <span>软件工程与系统维护</span>
+              </div>
+            </div>
+
+            <div class="apple-card specs-fill-card interactive-card fade-up">
+              <h3 class="apple-card-title">常用工具与目标方向</h3>
+              <div class="tools-group">
+                <div class="tools-sub-label">办公与数据工具</div>
+                <div class="course-pills tools-pills">
+                  <span>Excel 透视表</span>
+                  <span>WPS Office</span>
+                  <span>MySQL</span>
+                  <span>Git</span>
+                  <span>VS Code</span>
+                  <span>Linux Shell</span>
+                  <span>剪映后期</span>
+                </div>
+              </div>
+              <div class="tools-group">
+                <div class="tools-sub-label">目标岗位方向</div>
+                <div class="target-role-pills">
+                  <span>数据分析 / 商业分析</span>
+                  <span>金融风控分析</span>
+                  <span>数仓 / 大数据开发</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 6: 校园电影社与自我评价 ==================== -->
+    <section id="campus" class="campus-section dark-flow-section">
+      <div class="apple-container">
+        <div class="cinema-showcase-shell">
+          <div class="campus-head fade-up">
+            <span class="section-kicker purple">CAMPUS LEADERSHIP · 2023 — 2024</span>
+            <h2 class="campus-headline">校园社团电影社。<br /><span class="muted-line">从成员，到部长。</span></h2>
+            <p class="campus-lead">
+              技术之外，用镜头语言记录校园高光，用统筹能力保障大型活动高效落地。
+            </p>
+          </div>
+
+          <div class="campus-bento">
+            <article class="cinema-card interactive-card fade-up">
+              <span class="cinema-step">01 · 新媒体运营</span>
+              <h3>学校抖音账号运营</h3>
+              <p>具备新媒体运营思路，主导内容策划与选题排期，协调团队成员分工协作，确保运营目标有效落实。</p>
+            </article>
+
+            <article class="cinema-card interactive-card fade-up">
+              <span class="cinema-step">02 · 大型活动统筹</span>
+              <h3>迎新 / 运动会 / 元旦晚会</h3>
+              <p>统筹策划多场校级大型文体活动，梳理全流程方案、预订场地并优化资源配置，确保现场平稳顺畅。</p>
+            </article>
+
+            <article class="cinema-card interactive-card fade-up">
+              <span class="cinema-step">03 · 多角度拍摄</span>
+              <h3>现场跟拍与素材筛选</h3>
+              <p>负责活动现场多角度拍摄与实时跟进，运用镜头语言记录精彩瞬间，高效筛选沉淀高质量影像素材。</p>
+            </article>
+
+            <article class="cinema-card interactive-card fade-up">
+              <span class="cinema-step">04 · 后期包装</span>
+              <h3>创意剪辑与成片输出</h3>
+              <p>灵活运用剪辑软件进行视觉节奏与创意包装，反复打磨细节，稳定输出高质量校园视频作品。</p>
+            </article>
+          </div>
+
+          <!-- 自我评价双卡 -->
+          <div class="eval-grid">
+            <article class="eval-glass interactive-card fade-up">
+              <span class="section-kicker blue">专业实践</span>
+              <h3>理论扎实，知行合一</h3>
+              <p>专业知识扎实，持续参与多个大数据与工程实践项目，善于将课堂理论与实际业务场景结合，在动手实践中沉淀扎实的工程素养与学术背景。</p>
+            </article>
+            <article class="eval-glass interactive-card fade-up">
+              <span class="section-kicker purple">综合能力</span>
+              <h3>冷静专注，拥抱变化</h3>
+              <p>擅长沟通与团队协作，头脑灵活、思维敏捷，在高压力任务下能保持冷静与专注，并保持主动学习新技术与新工具的习惯。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 7: 苹果发布会收尾 · 联系我 ==================== -->
+    <section id="contact" class="contact-section dark-flow-section-2">
+      <div class="apple-container contact-center fade-up">
+        <span class="section-kicker blue">ONE MORE THING</span>
+        <h2 class="contact-headline">不止于数据，下一章见。</h2>
+        <p class="contact-sub">
+          黎浚宇 · 现居广东省广州市（联系方式可通过邮箱获取）
+        </p>
+
+        <div class="contact-actions">
+          <button class="apple-btn primary copy-btn" data-copy="206490694@qq.com" data-label="邮箱">
+            复制邮箱 · 206490694@qq.com
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="apple-footer">
+    <div class="apple-container footer-row">
+      <span>© 2026–2027 黎浚宇 · 个人简历与大数据作品集</span>
+    </div>
+  </footer>
+
+  <!-- 返回顶部液态玻璃悬浮按钮 -->
+  <button class="back-to-top" id="backToTopBtn" aria-label="返回顶部" title="返回顶部">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- 轻提示 Toast -->
+  <div class="apple-toast" id="appleToast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=8.7"></script>
+  <script src="apps/echarts.min.js" defer></script>
+  <script src="apps/data-bundle.js?v=1.0" defer></script>
+  <script src="apps/portfolio-lab.js?v=1.3" defer></script>
+  <script src="apps/resume-enhancements.js?v=1.2" defer></script>
+  <script src="bilal-glass.js?v=7.1" defer></script>
+  <script src="liquid-glass.js?v=7.1" defer></script>
+</body>
+</html>

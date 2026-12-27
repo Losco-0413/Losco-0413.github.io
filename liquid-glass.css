@@ -1,0 +1,584 @@
+/* ============================================================================
+   Apple iOS 26 Liquid Glass (液态玻璃) 零构建通用光学与交互动效系统
+   包含：
+   1. 高透光学折射与镜面色散高光（LiquidGlassSurface / .lg26-surface）
+   2. 环境自适应着色（Content-Aware Adaptive Tinting: light <-> dark）
+   3. 纵向滚动形变导航栏（Scroll-Driven Morphing Nav Bar）
+   4. 横向液滴透镜滑块（Fluid Lens Indicator + 速度弹性拉伸）
+   5. 交互式液态水滴滑块（Interactive Liquid Slider & Scrubber）
+   6. 原地液态膨胀菜单（Contextual Morphing Popover）
+   ============================================================================ */
+
+:root {
+  --lg26-blur: 24px;
+  --lg26-sat: 215%;
+  --lg26-bright: 1.06;
+  --lg26-refract-strength: 1;
+  --lg26-tint-light: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(244, 249, 255, 0.48));
+  --lg26-tint-dark: linear-gradient(145deg, rgba(24, 29, 44, 0.64), rgba(15, 20, 34, 0.48));
+  --lg26-rim-light: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(125, 211, 252, 0.48) 28%,
+    rgba(167, 139, 250, 0.36) 58%,
+    rgba(52, 211, 153, 0.32) 82%,
+    rgba(255, 255, 255, 0.92) 100%
+  );
+  --lg26-spring: cubic-bezier(0.22, 1.18, 0.36, 1);
+  --lg26-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==================== 1. 通用液态玻璃表面容器（LiquidGlassSurface） ==================== */
+.lg26-surface {
+  position: relative;
+  border-radius: 26px;
+  background:
+    radial-gradient(
+      280px circle at var(--lg-rx, 24%) var(--lg-ry, 18%),
+      rgba(255, 255, 255, 0.78),
+      rgba(56, 189, 248, 0.14) 36%,
+      rgba(139, 92, 246, 0.08) 58%,
+      transparent 78%
+    ),
+    var(--lg26-tint-light);
+  backdrop-filter: blur(var(--lg26-blur)) saturate(var(--lg26-sat)) brightness(var(--lg26-bright));
+  -webkit-backdrop-filter: blur(var(--lg26-blur)) saturate(var(--lg26-sat)) brightness(var(--lg26-bright));
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 14px 36px rgba(15, 23, 42, 0.07),
+    0 2px 8px rgba(15, 23, 42, 0.03),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+    inset 0 -1.5px 4px rgba(56, 189, 248, 0.12),
+    inset 1px 0 1px rgba(167, 139, 250, 0.14);
+  transition:
+    background 0.36s var(--lg26-ease),
+    box-shadow 0.32s var(--lg26-ease),
+    border-color 0.32s var(--lg26-ease),
+    transform 0.36s var(--lg26-spring);
+}
+
+/* 镜面高光与微弱彩虹色散边缘（Chromatic Specular Rim） */
+.lg26-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.25px;
+  background: var(--lg26-rim-light);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0.45;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+.lg26-surface:hover::after {
+  opacity: 0.95;
+}
+
+/* 光学折射增强层（纯 GPU 合成高透玻璃 + 对比度微折射，避免 Chromium SVG backdrop-filter 合成阻塞） */
+.lg26-refract-pill {
+  backdrop-filter: blur(var(--lg26-blur)) saturate(var(--lg26-sat)) brightness(var(--lg26-bright)) contrast(1.03);
+  -webkit-backdrop-filter: blur(var(--lg26-blur)) saturate(var(--lg26-sat)) brightness(var(--lg26-bright)) contrast(1.03);
+}
+
+/* 环境自适应深色着色态（当悬浮玻璃滚经深色区块时自动切换） */
+.lg26-adaptive-dark {
+  background:
+    radial-gradient(
+      260px circle at var(--lg-rx, 30%) var(--lg-ry, 20%),
+      rgba(255, 255, 255, 0.18),
+      rgba(56, 189, 248, 0.12) 40%,
+      rgba(139, 92, 246, 0.08) 65%,
+      transparent 82%
+    ),
+    var(--lg26-tint-dark) !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  color: #f8fafc !important;
+  box-shadow:
+    0 18px 42px rgba(2, 6, 23, 0.36),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.28),
+    inset 0 -1.5px 4px rgba(56, 189, 248, 0.18) !important;
+}
+.lg26-adaptive-dark a,
+.lg26-adaptive-dark .nav-brand,
+.lg26-adaptive-dark .nav-item,
+.lg26-adaptive-dark .lg-brand,
+.lg26-adaptive-dark .lg-nav-links a {
+  color: rgba(248, 250, 252, 0.86) !important;
+}
+.lg26-adaptive-dark .nav-item.active,
+.lg26-adaptive-dark .lg-nav-links a.active {
+  color: #ffffff !important;
+}
+.lg26-adaptive-dark .lg-nav-links,
+.lg26-adaptive-dark .nav-menu {
+  background: rgba(255, 255, 255, 0.10) !important;
+}
+.lg26-adaptive-dark .nav-pill-btn:not(.primary) {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  color: #f8fafc !important;
+}
+
+/* ==================== 2. 纵向滚动形变导航栏（Scroll-Driven Morphing Nav） ==================== */
+.lg-nav,
+.apple-nav-inner {
+  transition:
+    max-width 0.46s var(--lg26-spring),
+    padding 0.42s var(--lg26-spring),
+    gap 0.38s var(--lg26-spring),
+    transform 0.44s var(--lg26-spring),
+    background 0.36s ease,
+    border-color 0.36s ease,
+    box-shadow 0.36s ease !important;
+  will-change: transform, max-width;
+}
+
+/* 向下滑动收缩为紧凑液态玻璃胶囊（桌面端生效，避免 680px 以下移动端过度折叠） */
+@media (min-width: 681px) {
+  .lg-nav.lg26-collapsed {
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 5px 10px 5px 14px;
+    gap: 8px;
+    transform: translateY(-2px) scale(0.975);
+    box-shadow:
+      0 14px 34px rgba(15, 23, 42, 0.11),
+      0 0 0 1px rgba(255, 255, 255, 0.92),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.98);
+  }
+  .lg-nav.lg26-collapsed .lg-nav-actions {
+    max-width: 0;
+    opacity: 0;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    pointer-events: none;
+    transform: scale(0.86);
+  }
+  .lg-nav .lg-nav-actions {
+    transition: max-width 0.38s var(--lg26-spring), opacity 0.24s ease, transform 0.34s var(--lg26-spring);
+    max-width: 420px;
+  }
+
+  .apple-nav-inner.lg26-collapsed {
+    max-width: 720px;
+    height: 44px;
+    padding: 0 18px 0 20px;
+    gap: 10px;
+    transform: translateY(-2px) scale(0.98);
+    box-shadow:
+      0 16px 38px rgba(15, 23, 42, 0.13),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.98);
+  }
+  .apple-nav-inner .nav-cta-group {
+    transition: max-width 0.38s var(--lg26-spring), opacity 0.24s ease, transform 0.34s var(--lg26-spring);
+    max-width: 240px;
+  }
+  .apple-nav-inner.lg26-collapsed .nav-cta-group {
+    max-width: 0;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+    transform: scale(0.86);
+  }
+}
+
+/* ==================== 3. 横向“液滴透镜”滑块（Fluid Lens Indicator） ==================== */
+.lg26-fluid-track {
+  position: relative !important;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.lg26-lens {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  border-radius: 999px;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 100% at 30% 15%, rgba(255, 255, 255, 0.98), rgba(240, 248, 255, 0.86) 55%, rgba(224, 242, 254, 0.72) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.98);
+  box-shadow:
+    0 4px 14px rgba(0, 113, 227, 0.14),
+    0 1px 3px rgba(15, 23, 42, 0.08),
+    inset 0 1.5px 1px rgba(255, 255, 255, 1),
+    inset 0 -1px 3px rgba(56, 189, 248, 0.24),
+    inset 1px 0 2px rgba(139, 92, 246, 0.16);
+  will-change: transform, width, height;
+  transform-origin: center center;
+}
+
+/* 透镜拖拽/滑动激活时，膨胀呈现更饱满的玻璃光学高亮 */
+.lg26-lens.is-stretching {
+  box-shadow:
+    0 8px 22px rgba(0, 113, 227, 0.22),
+    0 0 0 1px rgba(125, 211, 252, 0.65),
+    inset 0 2px 2px rgba(255, 255, 255, 1),
+    inset 0 -2px 5px rgba(94, 92, 230, 0.26);
+}
+
+.lg26-adaptive-dark .lg26-lens {
+  background: radial-gradient(120% 100% at 30% 15%, rgba(255, 255, 255, 0.28), rgba(125, 211, 252, 0.16) 100%);
+  border-color: rgba(255, 255, 255, 0.42);
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.3),
+    inset 0 1px 1px rgba(255, 255, 255, 0.5);
+}
+
+.lg26-fluid-track > .lg-seg-btn,
+.lg26-fluid-track > a,
+.lg26-fluid-track > .lg26-seg-item {
+  position: relative;
+  z-index: 1;
+  transition: color 0.22s ease, transform 0.26s var(--lg26-spring) !important;
+}
+
+/* 当由液滴透镜接管激活背景时，去掉按钮自身静态白底，避免双层叠影 */
+.lg26-fluid-track.has-lens > .lg-seg-btn.active,
+.lg26-fluid-track.has-lens > a.active,
+.lg26-fluid-track.has-lens > .lg26-seg-item.active {
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: scale(1.035);
+}
+
+/* ==================== 4. 交互式液态水滴滑块（Interactive Liquid Slider） ==================== */
+.lg26-slider-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+.lg26-slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-3, #6e6e73);
+}
+.lg26-slider-val {
+  font-weight: 700;
+  color: var(--blue, #0071e3);
+  font-variant-numeric: tabular-nums;
+}
+.lg26-slider {
+  position: relative;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.lg26-slider-rail,
+.lg26-slider-track {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.085);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.10);
+  overflow: hidden;
+  transition: height 0.24s var(--lg26-spring);
+}
+.lg26-slider.dragging .lg26-slider-rail,
+.lg26-slider.dragging .lg26-slider-track {
+  height: 11px;
+}
+.lg26-slider-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0ea5e9 0%, #0071e3 55%, #5e5ce6 100%);
+  box-shadow: 0 0 10px rgba(0, 113, 227, 0.25);
+}
+.lg26-slider-thumb {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  transform: translate(-50%, -50%) scale(1);
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.98), rgba(235, 245, 255, 0.78) 52%, rgba(186, 230, 253, 0.62) 100%);
+  backdrop-filter: blur(14px) saturate(210%) brightness(1.08);
+  -webkit-backdrop-filter: blur(14px) saturate(210%) brightness(1.08);
+  border: 1.2px solid rgba(255, 255, 255, 0.98);
+  box-shadow:
+    0 6px 16px rgba(15, 23, 42, 0.15),
+    0 0 0 1px rgba(0, 113, 227, 0.14),
+    inset 0 2px 2px rgba(255, 255, 255, 1),
+    inset 0 -2px 4px rgba(94, 92, 230, 0.22);
+  transition:
+    width 0.26s var(--lg26-spring),
+    height 0.26s var(--lg26-spring),
+    box-shadow 0.24s ease;
+  will-change: transform, left;
+}
+.lg26-slider-thumb::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 5px;
+  right: 5px;
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+/* 按住/拖动时膨胀为饱满的液态玻璃水滴 */
+.lg26-slider.dragging .lg26-slider-thumb {
+  width: 34px;
+  height: 28px;
+  background:
+    radial-gradient(circle at var(--lg-hx, 35%) 25%, rgba(255, 255, 255, 0.96), rgba(224, 242, 254, 0.56) 55%, rgba(167, 139, 250, 0.36) 100%);
+  box-shadow:
+    0 12px 28px rgba(0, 113, 227, 0.28),
+    0 0 18px rgba(56, 189, 248, 0.26),
+    inset 0 2px 3px rgba(255, 255, 255, 1),
+    inset 0 -2px 6px rgba(56, 189, 248, 0.34);
+}
+.lg26-slider-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: var(--ink-3, #6e6e73);
+  padding: 0 2px;
+}
+
+/* ==================== 5. 原地液态膨胀菜单（Contextual Morphing Popover） ==================== */
+.lg-info-pop {
+  transform-origin: var(--lg-ox, 50%) var(--lg-oy, 0%);
+  transition:
+    opacity 0.22s ease,
+    transform 0.36s var(--lg26-spring) !important;
+}
+.lg-info-pop:not(.show) {
+  transform: scale(0.72) translateY(-4px) !important;
+}
+.lg-info-pop.show {
+  transform: scale(1) translateY(0) !important;
+}
+
+.lg26-morph-wrap,
+.lg26-morph-anchor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.lg26-morph-menu {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  right: 0;
+  min-width: 224px;
+  padding: 10px;
+  border-radius: 22px;
+  z-index: 120;
+  background: var(--lg26-tint-light);
+  backdrop-filter: blur(var(--lg26-blur)) saturate(var(--lg26-sat)) brightness(var(--lg26-bright));
+  -webkit-backdrop-filter: blur(var(--lg26-blur)) saturate(var(--lg26-sat)) brightness(var(--lg26-bright));
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 20px 48px rgba(15, 23, 42, 0.14),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.96);
+  transform-origin: 90% 100%;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.42) translateY(14px);
+  transition:
+    opacity 0.22s ease,
+    transform 0.42s var(--lg26-spring);
+}
+.lg26-morph-menu.below,
+.lg-nav .lg26-morph-menu {
+  bottom: auto;
+  top: calc(100% + 10px);
+  transform-origin: 85% 0%;
+  transform: scale(0.42) translateY(-14px);
+}
+.lg26-morph-menu.open,
+.lg26-morph-anchor.open > .lg26-morph-menu {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1) translateY(0);
+}
+.lg26-morph-title {
+  padding: 4px 12px 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-3, #6e6e73);
+}
+.lg26-morph-item {
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  border: none;
+  background: transparent;
+  color: var(--ink, #1d1d1f);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+.lg26-morph-item:hover {
+  background: rgba(0, 113, 227, 0.10);
+  color: var(--blue, #0071e3);
+  transform: translateX(2px);
+}
+
+/* 简历网站右下角悬浮液态控制 Dock（含原地膨胀菜单 + 液滴阅读/通透滑块） */
+.lg26-float-dock {
+  position: fixed;
+  right: 22px;
+  bottom: 84px;
+  z-index: 94;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+.lg26-dock-trigger,
+.lg26-dock-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  background: var(--lg26-tint-light);
+  backdrop-filter: blur(var(--lg26-blur)) saturate(var(--lg26-sat));
+  -webkit-backdrop-filter: blur(var(--lg26-blur)) saturate(var(--lg26-sat));
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.11), inset 0 1.5px 1px rgba(255, 255, 255, 0.96);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink, #1d1d1f);
+  cursor: pointer;
+  transition: transform 0.28s var(--lg26-spring), box-shadow 0.24s ease;
+}
+.lg26-dock-trigger:hover,
+.lg26-dock-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 16px 36px rgba(0, 113, 227, 0.18), inset 0 1.5px 1px rgba(255, 255, 255, 1);
+}
+.lg26-dock-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0ea5e9, #5e5ce6, #10b981);
+}
+
+@media (max-width: 680px) {
+  .lg26-float-dock {
+    right: 14px;
+    bottom: 68px;
+  }
+  .lg26-morph-menu {
+    max-width: calc(100vw - 28px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lg26-surface,
+  .lg-nav,
+  .apple-nav-inner,
+  .lg26-lens,
+  .lg26-slider-thumb,
+  .lg26-morph-menu,
+  .lg-info-pop {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ==================== bilalgursen/liquid-glass WebGL2 引擎接入适配 ==================== */
+.nav-menu[data-glass-host] {
+  position: relative;
+  isolation: isolate;
+}
+.nav-menu[data-glass-host] .nav-item {
+  position: relative;
+  z-index: 2;
+}
+.nav-menu[data-glass-host] .nav-item.active {
+  background: transparent !important;
+  color: #0071e3 !important;
+}
+.bilal-nav-hl {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: rgba(235, 244, 255, 0.92);
+  box-shadow: none;
+  border: none;
+  z-index: -1;
+  pointer-events: none;
+  transition: opacity 0.16s ease;
+}
+[data-glass-moving] .bilal-nav-hl {
+  opacity: 0 !important;
+}
+[data-glass-moving] .nav-item:hover {
+  background: transparent !important;
+}
+.apple-nav-inner[data-glass-ready],
+.apple-nav-inner[data-glass-ready].lg26-refract-pill,
+.apple-nav-inner[data-glass-ready].lg26-collapsed,
+.apple-nav-inner[data-glass-ready].lg26-adaptive-dark {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--ink, #1d1d1f) !important;
+}
+.apple-nav-inner[data-glass-ready] .nav-menu,
+.apple-nav-inner[data-glass-ready].lg26-adaptive-dark .nav-menu {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+.apple-nav-inner[data-glass-ready].lg26-adaptive-dark .nav-brand,
+.apple-nav-inner[data-glass-ready].lg26-adaptive-dark .nav-item,
+.apple-nav-inner[data-glass-ready].lg26-adaptive-dark .nav-pill-btn:not(.primary) {
+  color: var(--ink, #1d1d1f) !important;
+}
+.apple-nav-inner[data-glass-ready].lg26-adaptive-dark .nav-item.active {
+  color: #0071e3 !important;
+}
+[data-glass-host] > :not(canvas):not(.bilal-nav-hl) {
+  position: relative;
+  z-index: 2;
+}
+.apple-nav-inner[data-glass-host] > .nav-menu {
+  z-index: 2;
+}
+.back-to-top[data-glass-ready] {
+  position: fixed !important;
+}
+.lg26-dock-btn[data-glass-ready] {
+  position: relative;
+}
