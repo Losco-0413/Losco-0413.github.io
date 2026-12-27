@@ -358,6 +358,13 @@
     }
 
     function applyPos(pos) {
+      if (window.innerWidth <= 680) {
+        dock.style.left = '';
+        dock.style.top = '';
+        dock.style.right = '';
+        dock.style.bottom = '';
+        return;
+      }
       if (pos) {
         const c = clampPos(pos.x, pos.y);
         dock.style.left = `${c.x}px`;
@@ -446,11 +453,13 @@
       const r = dock.getBoundingClientRect();
       dragStart = { px: e.clientX, py: e.clientY, x: r.left, y: r.top };
       moved = false;
-      try { btn.setPointerCapture(e.pointerId); } catch (_) {}
+      if (window.innerWidth > 680) {
+        try { btn.setPointerCapture(e.pointerId); } catch (_) {}
+      }
     });
 
     btn.addEventListener('pointermove', (e) => {
-      if (!dragStart) return;
+      if (!dragStart || window.innerWidth <= 680) return;
       const dx = e.clientX - dragStart.px;
       const dy = e.clientY - dragStart.py;
       if (!moved && Math.hypot(dx, dy) > 5) {
@@ -568,8 +577,44 @@
     applyHrMode(savedHr, false);
   }
 
+  // ---------- 6. 移动端章节直达抽屉导航 ----------
+  function initMobileNav() {
+    const toggle = document.getElementById('mobileNavToggle');
+    const drawer = document.getElementById('mobileNavDrawer');
+    if (!toggle || !drawer) return;
+
+    function closeDrawer() {
+      drawer.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+
+    toggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = drawer.hidden;
+      drawer.hidden = !willOpen;
+      toggle.setAttribute('aria-expanded', String(willOpen));
+    });
+
+    drawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeDrawer);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!drawer.hidden && !e.target.closest('#appleNav')) closeDrawer();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !drawer.hidden) closeDrawer();
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 960 && !drawer.hidden) closeDrawer();
+    });
+  }
+
   function boot() {
     initTheme();
+    initMobileNav();
     initRoleFilter();
     initTermTooltips();
     initEyeTracker();

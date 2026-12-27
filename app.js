@@ -793,6 +793,10 @@ function initScrollEngine() {
       } else {
         heroContent.style.opacity = "1";
         heroContent.style.transform = "none";
+        heroCopy.style.transform = "none";
+        titaniumStage.style.transform = "none";
+        heroAura.style.transform = "translate(-50%, -50%) scale(0.92)";
+        heroAura.style.opacity = "1";
       }
       scrollCue.style.opacity = `${Math.max(0, 1 - hp * 10)}`;
 

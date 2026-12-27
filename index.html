@@ -18,10 +18,10 @@
   <meta name="twitter:title" content="黎浚宇 — 数据科学与大数据技术" />
   <meta name="twitter:description" content="六大数仓与风控交互作品集 · 122 项自动检测全过。" />
   <meta name="twitter:image" content="https://losco-0413.github.io/og-cover.png" />
-  <link rel="stylesheet" href="styles.css?v=7.1" />
+  <link rel="stylesheet" href="styles.css?v=7.2" />
   <link rel="stylesheet" href="liquid-glass.css?v=7.4" />
-  <link rel="stylesheet" href="apps/portfolio-lab.css?v=1.4" />
-  <link rel="stylesheet" href="apps/resume-enhancements.css?v=1.6" />
+  <link rel="stylesheet" href="apps/portfolio-lab.css?v=1.5" />
+  <link rel="stylesheet" href="apps/resume-enhancements.css?v=1.7" />
   <style>
     .skip-link{position:fixed;left:-9999px;top:12px;z-index:9999;padding:8px 16px;border-radius:999px;background:#0f172a;color:#fff;font-size:13px;font-weight:600;text-decoration:none}
     .skip-link:focus{left:16px}
@@ -58,8 +58,21 @@
         </button>
         <a href="resume.pdf" download="黎浚宇_个人简历.pdf" class="nav-pill-btn" title="下载个人简历 PDF">导出 PDF</a>
         <a href="#contact" class="nav-pill-btn primary">联系我</a>
+        <button type="button" id="mobileNavToggle" class="mobile-nav-toggle" aria-label="展开章节导航" aria-expanded="false" aria-controls="mobileNavDrawer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
       </div>
     </div>
+    <!-- 移动端章节直达抽屉（仅 <=960px 展开） -->
+    <nav class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="移动端章节导航" hidden>
+      <a href="#manifesto" class="mobile-nav-link">理念</a>
+      <a href="#capstone" class="mobile-nav-link">毕业设计</a>
+      <a href="#gallery" class="mobile-nav-link">项目画廊</a>
+      <a href="#lab" class="mobile-nav-link">交互实验室</a>
+      <a href="#specs" class="mobile-nav-link">技能与学历</a>
+      <a href="#campus" class="mobile-nav-link">校园经历</a>
+      <a href="#contact" class="mobile-nav-link">联系</a>
+    </nav>
     <!-- 顶部极细滚动进度条 -->
     <div class="scroll-progress-track" aria-hidden="true">
       <div class="scroll-progress-bar" id="scrollProgressBar"></div>
@@ -525,7 +538,7 @@
                   <a class="lab-launch-btn ghost" href="apps/paylens.html" target="_blank" rel="noopener noreferrer">新标签全屏打开 ↗</a>
                 </div>
               </div>
-              <iframe id="lab06Iframe" data-src="apps/paylens.html" title="毕业设计 · 薪资透镜 PayLens" loading="lazy"></iframe>
+              <iframe id="lab06Iframe" data-src="apps/paylens.html?v=8.4.1" title="毕业设计 · 薪资透镜 PayLens" loading="lazy"></iframe>
             </div>
           </div>
         </div>
@@ -719,11 +732,11 @@
   <!-- 轻提示 Toast -->
   <div class="apple-toast" id="appleToast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=8.9"></script>
+  <script src="app.js?v=9.0"></script>
   <script src="apps/echarts.min.js" defer></script>
   <script src="apps/data-bundle.js?v=1.0" defer></script>
   <script src="apps/portfolio-lab.js?v=1.3" defer></script>
-  <script src="apps/resume-enhancements.js?v=1.3" defer></script>
+  <script src="apps/resume-enhancements.js?v=1.4" defer></script>
   <script src="bilal-glass.js?v=7.1" defer></script>
   <script src="liquid-glass.js?v=7.1" defer></script>
 </body>

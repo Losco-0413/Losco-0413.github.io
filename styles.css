@@ -1973,25 +1973,35 @@ main, footer {
 /* ==================== 响应式适配（桌面保留滚动叙事，移动端原生触控体验） ==================== */
 @media (max-width: 960px) {
   .nav-menu { display: none; }
-  .apple-nav { top: 8px; padding: 0 12px; }
-  .apple-nav-inner { height: 46px; padding: 0 12px 0 16px; }
-  .nav-pill-btn { padding: 5px 11px; font-size: 0.74rem; }
+  .apple-nav {
+    top: 0;
+    padding: 8px 10px 6px;
+    background: linear-gradient(180deg, rgba(246, 248, 252, 0.94) 68%, rgba(246, 248, 252, 0));
+  }
+  .apple-nav-inner { height: 46px; padding: 0 10px 0 14px; gap: 8px; }
+  .nav-cta-group { gap: 6px; }
+  .nav-pill-btn { padding: 5px 10px; font-size: 0.72rem; }
 
   .hero-track { height: auto; }
-  .hero-sticky { position: static; height: auto; padding: 84px 20px 44px; }
-  .hero-content { grid-template-columns: 1fr; gap: 28px; text-align: center; }
-  .hero-copy { order: 2; text-align: center; }
-  .hero-signature-title { padding: 12px 22px 10px 20px; margin: 4px 0 10px; }
-  .sig-bracket { width: 28px; height: 22px; }
-  .sig-tl { border-top-width: 5px; border-left-width: 5px; }
-  .sig-br { border-right-width: 5px; border-bottom-width: 5px; }
-  .hero-visual { order: 1; }
-  .hero-intro { margin-left: auto; margin-right: auto; font-size: 0.94rem; }
-  .hero-cta-row { justify-content: center; }
-  .hero-highlights { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .titanium-stage { width: min(56vw, 230px); }
-  .floating-edu-badge { margin-top: 14px; padding: 7px 14px; font-size: 0.74rem; }
-  .hero-meta-line { margin-top: 10px; font-size: 0.78rem; }
+  .hero-sticky { position: static; height: auto; padding: 70px 18px 32px; }
+  .hero-content { grid-template-columns: 1fr; gap: 18px; text-align: center; transform: none !important; opacity: 1 !important; }
+  .hero-copy { order: 2; text-align: center; transform: none !important; }
+  .hero-kicker { margin-top: 2px; margin-bottom: 8px; font-size: 0.72rem; line-height: 1.4; }
+  .hero-title { font-size: clamp(2.85rem, 11.5vw, 3.8rem); }
+  .hero-signature-title { padding: 10px 20px 8px 18px; margin: 2px 0 8px; }
+  .sig-bracket { width: 24px; height: 20px; }
+  .sig-tl { border-top-width: 4.5px; border-left-width: 4.5px; }
+  .sig-br { border-right-width: 4.5px; border-bottom-width: 4.5px; }
+  .hero-subtitle { margin-top: 8px; font-size: clamp(1.22rem, 5.2vw, 1.55rem); }
+  .hero-visual { order: 1; margin-bottom: 4px; }
+  .hero-intro { margin-top: 12px; margin-left: auto; margin-right: auto; font-size: 0.88rem; line-height: 1.62; }
+  .hero-cta-row { margin-top: 16px; justify-content: center; gap: 10px; }
+  .hero-btn { padding: 10px 18px; font-size: 0.86rem; }
+  .hero-highlights { margin-top: 18px; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .titanium-stage { width: min(44vw, 184px); transform: none !important; }
+  .titanium-stage::after { bottom: -12px; height: 18px; }
+  .floating-edu-badge { margin-top: 12px; padding: 6px 13px; font-size: 0.72rem; }
+  .hero-meta-line { margin-top: 8px; margin-bottom: 2px; font-size: 0.75rem; line-height: 1.45; }
   .scroll-cue { display: none; }
 
   /* 第二幕移动端：取消 100vh 粘性限制，自然流式逐卡弹出，避免小屏裁切 */
@@ -2141,9 +2151,31 @@ main, footer {
   .big-metrics-grid, .campus-bento { grid-template-columns: 1fr; }
   .apple-proj-card { flex: 0 0 82vw; }
   .vis-mini-grid, .vis-panel-mock { grid-template-columns: 1fr; }
+  .funnel-step {
+    width: 100% !important;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    padding: 10px 12px;
+  }
+  .funnel-meta {
+    white-space: nowrap;
+    align-self: flex-end;
+    font-size: 0.72rem;
+  }
+  .vis-topo-node {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 10px 12px;
+  }
+  .topo-desc {
+    text-align: left;
+  }
   .apple-card, .eval-glass { padding: 22px 18px; border-radius: 22px; }
   .contact-actions { flex-direction: column; align-items: stretch; }
   .apple-btn { width: 100%; }
+  .apple-footer { padding: 22px 0 68px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
