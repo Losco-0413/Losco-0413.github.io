@@ -1,0 +1,47 @@
+﻿name: Privacy & Consistency Guard
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  guard:
+    name: 隐私脱敏、防搜索与关键资产校验
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Run privacy, robots & asset checks
+        run: |
+          python - <<'PY'
+          import hashlib
+          import re
+          from pathlib import Path
+
+          root = Path(".")
+          BLOCKED_PHONE_SHA256 = "76e91d9166d0b12599effcd51d6780e5f2b5b86eb113bf328ea698176b8bcb32"
+          phone_re = re.compile(r"(?<!\d)1[3-9]\d{9}(?!\d)")
+          text_exts = {".html", ".js", ".css", ".txt", ".md", ".json", ".svg", ".xml"}
+          for fp in root.rglob("*"):
+              if not fp.is_file() or ".git" in fp.parts or ".github" in fp.parts:
+                  continue
+              if fp.suffix.lower() in text_exts:
+                  content = fp.read_text(encoding="utf-8", errors="replace")
+                  for m in phone_re.finditer(content):
+                      if hashlib.sha256(m.group(0).encode()).hexdigest() == BLOCKED_PHONE_SHA256:
+                          raise SystemExit(f"PRIVACY_LEAK: blocked phone hash matched in {fp}")
+
+          robots = (root / "robots.txt").read_text(encoding="utf-8")
+          assert "Disallow: /" in robots, "robots.txt missing Disallow: /"
+          idx = (root / "index.html").read_text(encoding="utf-8")
+          assert "noindex, nofollow, noarchive, nosnippet, noimageindex" in idx, "index.html missing strict noindex meta"
+
+          for req in ("index.html", "404.html", "favicon.svg", "og-cover.png", "resume.pdf", "app.js", "apps/paylens.html"):
+              assert (root / req).is_file(), f"Missing required asset: {req}"
+
+          print("PRIVACY_AND_CONSISTENCY_GUARD_PASS")
+          PY
