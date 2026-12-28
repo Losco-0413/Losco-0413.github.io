@@ -425,6 +425,31 @@
     const kSl = document.getElementById('lab04SigmaSlider');
     const cSl = document.getElementById('lab04CoolSlider');
     [kSl, cSl].forEach((el) => el && el.addEventListener('input', renderOpsAll));
+    const copyBtn = document.getElementById('lab04CopyTicketBtn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        const sc = DATA.ops.scenarios[opsScenario];
+        const kSigma = Number(kSl.value);
+        const coolMin = Number(cSl.value);
+        const md = [
+          `# 交易哨兵 StreamGuard · 值班复盘工单（在线快照）`,
+          `- 场景：${opsScenario}（${sc.is_sim ? '真实底流 + 仿真注入' : '100% 原始真实'}）`,
+          `- 规则参数：k=${kSigma.toFixed(1)}σ · 冷却静音=${coolMin} 分钟`,
+          `- 样本明细：${sc.row_count.toLocaleString()} 行 · 窗口退单率 ${sc.refund_rate_pct}%`,
+          `- 历史全量告警：${sc.alert_count} 条 · DQ ${DATA.ops.dq_passed}/${DATA.ops.dq_total}`,
+          `- 处置建议：核查 Top-1 国家×品类波动贡献，并在完整版 :8040 导出 SQLite 闭环明细。`,
+        ].join('\n');
+        try {
+          await navigator.clipboard.writeText(md);
+          const orig = copyBtn.textContent;
+          copyBtn.textContent = '已复制 ✓';
+          window.setTimeout(() => { copyBtn.textContent = orig; }, 1600);
+        } catch (_) {
+          copyBtn.textContent = '请手动复制';
+          window.setTimeout(() => { copyBtn.textContent = '复制复盘工单 MD'; }, 1600);
+        }
+      });
+    }
     renderOpsAll();
   }
 
@@ -482,9 +507,12 @@
 
     document.getElementById('lab05PeeksSlider').addEventListener('input', runPeekingSim);
     document.getElementById('lab05AlphaSel').addEventListener('change', runPeekingSim);
+    const cupSl = document.getElementById('lab05CupedSlider');
+    if (cupSl) cupSl.addEventListener('input', updateCupedCalc);
     document.getElementById('lab05EvalBtn').addEventListener('click', runZTest);
     renderClickCharts();
     runPeekingSim();
+    updateCupedCalc();
     runZTest();
   }
 
@@ -502,27 +530,51 @@
       return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * PI * v);
     };
     const hitCount = new Array(maxPeeks).fill(0);
+    const obfHitCount = new Array(maxPeeks).fill(0);
+    // O'Brien-Fleming 动态临界值近似形状 c * sqrt(K / k)，与 05 后端一致早严晚松控险
+    const cObf = zCrit * (maxPeeks > 1 ? 1.04 : 1.0);
+    const obfBounds = Array.from({ length: maxPeeks }, (_, idx) => cObf * Math.sqrt(maxPeeks / (idx + 1)));
     for (let t = 0; t < nTrials; t++) {
-      let sum = 0, hit = false;
+      let sum = 0, hit = false, obfHit = false;
       for (let k = 1; k <= maxPeeks; k++) {
         sum += gauss();
-        if (!hit && Math.abs(sum / Math.sqrt(k)) > zCrit) hit = true;
+        const absZ = Math.abs(sum / Math.sqrt(k));
+        if (!hit && absZ > zCrit) hit = true;
+        if (!obfHit && absZ > obfBounds[k - 1]) obfHit = true;
         if (hit) hitCount[k - 1]++;
+        if (obfHit) obfHitCount[k - 1]++;
       }
     }
     const fprCurve = hitCount.map((c) => Number(((c / nTrials) * 100).toFixed(2)));
+    const obfCurve = obfHitCount.map((c) => Number(((c / nTrials) * 100).toFixed(2)));
     const finalFpr = fprCurve[fprCurve.length - 1];
-    document.getElementById('lab05PeekSummary').innerHTML = `名义 α = <b>${(alpha * 100).toFixed(0)}%</b> → 反复偷看 <b>${maxPeeks}</b> 次后假阳性率飙升至 <b style="color:#f472b6">${finalFpr.toFixed(2)}%</b>（<b>${(finalFpr / (alpha * 100)).toFixed(2)}×</b>）`;
+    const finalObf = obfCurve[obfCurve.length - 1];
+    document.getElementById('lab05PeekSummary').innerHTML = `名义 α = <b>${(alpha * 100).toFixed(0)}%</b> → 偷看 <b>${maxPeeks}</b> 次：朴素 <b style="color:#f472b6">${finalFpr.toFixed(2)}%</b>（${(finalFpr / (alpha * 100)).toFixed(2)}×） vs OBF 动态边界 <b style="color:#34d399">${finalObf.toFixed(2)}%</b>`;
     renderChart('lab05PeekChart', {
-      grid: { left: 42, right: 16, top: 32, bottom: 26 },
+      grid: { left: 42, right: 16, top: 38, bottom: 26 },
+      legend: { top: 0, itemWidth: 10, itemGap: 8, textStyle: { color: '#94a3b8', fontSize: 10 } },
       tooltip: { trigger: 'axis', backgroundColor: '#141923', borderColor: '#334155', textStyle: { color: '#f1f5f9', fontSize: 12 } },
       xAxis: { type: 'category', data: fprCurve.map((_, i) => `#${i + 1}`), axisLabel: { color: '#94a3b8', fontSize: 10 }, axisLine: { show: false }, axisTick: { show: false } },
       yAxis: { type: 'value', axisLabel: { color: '#94a3b8', fontSize: 10, formatter: '{value}%' }, splitLine: { lineStyle: { color: 'rgba(255,255,255,0.07)', type: 'dashed' } } },
       series: [
-        { name: '累积假阳性率', type: 'line', smooth: true, itemStyle: { color: '#EC4899' }, lineStyle: { width: 2.5 }, areaStyle: { color: 'rgba(236,72,153,0.16)' }, data: fprCurve },
-        { name: '名义 α 基线', type: 'line', showSymbol: false, itemStyle: { color: '#60A5FA' }, lineStyle: { type: 'dashed', width: 1.6 }, data: fprCurve.map(() => alpha * 100) },
+        { name: '朴素偷看 FPR%', type: 'line', smooth: true, itemStyle: { color: '#EC4899' }, lineStyle: { width: 2.3 }, areaStyle: { color: 'rgba(236,72,153,0.12)' }, data: fprCurve },
+        { name: 'OBF 控险 FPR%', type: 'line', smooth: true, itemStyle: { color: '#10B981' }, lineStyle: { width: 2.4 }, data: obfCurve },
+        { name: '名义 α', type: 'line', showSymbol: false, itemStyle: { color: '#60A5FA' }, lineStyle: { type: 'dashed', width: 1.5 }, data: fprCurve.map(() => alpha * 100) },
       ],
     });
+  }
+
+  function updateCupedCalc() {
+    const sl = document.getElementById('lab05CupedSlider');
+    const valEl = document.getElementById('lab05CupedVal');
+    const outEl = document.getElementById('lab05CupedSummary');
+    if (!sl || !valEl || !outEl) return;
+    const rho = Number(sl.value);
+    valEl.textContent = rho.toFixed(2);
+    const savedPct = rho * rho * 100;
+    const seFactor = Math.sqrt(Math.max(0.19, 1 - rho * rho));
+    const seCut = (1 - seFactor) * 100;
+    outEl.innerHTML = `理论方差缩减 <b>-${savedPct.toFixed(1)}%</b>（同等功效可省 <b>${savedPct.toFixed(0)}%</b> 样本量/实验天数）· 标准误与置信区间收窄 <b>-${seCut.toFixed(1)}%</b>`;
   }
 
   function runZTest() {
@@ -607,27 +659,27 @@
     credit: [
       ['数仓分层', 'Hive credit_dw 10 表（ODS / DWD / DWS / ADS）+ 11 项高 IV 特征单调 WOE 分箱。'],
       ['数据源口径', 'Home Credit 2024 真实脱敏数据，522,596 笔真时间 OOT 切分，整体违约率按真实比例呈现。'],
-      ['自动化测试', 'pytest 23/23 全通过；完整版含 500 行上限批量 CSV 打分、双客户 A/B 对比与风险定价试算。'],
+      ['自动化测试', 'pytest 23/23 全通过；完整版含宏观风险压力测试（1.0×~2.0× PD* 盈亏平衡）、批量 CSV 打分与 A/B 对比。'],
     ],
     site: [
       ['数仓分层', 'Hive site_dw 10 张分区表 + 49,321 个 500m 有效分析网格 + KDE 核密度与供需缺口指标。'],
       ['数据源口径', '2026 高德 POI 2.0 当期实采（珠三角 9 市 12,676 条）+ 七普 50 区县 7,801.4 万人口。'],
-      ['自动化测试', 'pytest 25/25 全通过；内置 WGS-84 → GCJ-02 / BD-09 零偏移转换，直达高德/百度/腾讯地图。'],
+      ['自动化测试', 'pytest 28/28 全通过；含 1.2km 服务圈几何交集重叠度评估与高德/百度/腾讯零偏移直达。'],
     ],
     retail: [
       ['数仓分层', 'Hive retail_dw 10 表 + HBase RowKey 毫秒级点查索引 + 25 个真实首购 Cohort 群组矩阵。'],
       ['数据源口径', 'UCI Online Retail II 共 1,067,371 行真实交易（含退单冲销），90 天 OOT 流失模型 AUC 0.8139 / KS 0.4856。'],
-      ['自动化测试', 'pytest 16 passed, 1 skipped（干净解压环境实跑 17 项用例）；支持 LR What-If 挽留模拟。'],
+      ['自动化测试', 'pytest 20/20 全通过；含单客 12 月预期 LTV 贪心预算分配清单、CSV 导出与 LR What-If 模拟。'],
     ],
     ops: [
       ['实时架构', 'Spark Structured Streaming（Watermark 迟到容错 + 3 阶段 Checkpoint 续传 + 双引擎对账误差 £0.00）。'],
-      ['监控与工单', 'EWMA 动态 3σ 阈值呼吸告警 + 在线 k·σ/冷却期调优 + SQLite 4 态 SLA 告警闭环。'],
-      ['自动化测试', 'pytest 16/16 全通过；异常演练采用内存深拷贝，绝不污染真实历史数据。'],
+      ['监控与工单', 'EWMA 动态 3σ 阈值呼吸告警 + SQLite 4 态 SLA 闭环 + 一键导出值班复盘工单（单条 & 汇总 MD/JSON）。'],
+      ['自动化测试', 'pytest 23/23 全通过；异常演练采用内存深拷贝，绝不污染真实历史数据。'],
     ],
     clickstream: [
-      ['数仓与实验', 'PySpark Window 5 层转化漏斗与多触点归因 + SRM / 双样本 Z 检验 + Bonferroni / Holm / BH-FDR 校正。'],
+      ['数仓与实验', 'PySpark Window 5 层漏斗归因 + SRM / Z 检验 + O\'Brien-Fleming 序贯动态边界 + CUPED 与 BH-FDR 校正。'],
       ['真实口径与诚实结果', '3 份公开真实集共 472,282 行；Broadcast 加速 2.556×，Salting 实测 0.923×（诚实保留负结果）。'],
-      ['自动化测试', 'pytest 12/12 全通过；内置蒙特卡洛 Peeking Trap 仿真与 SQLite 实验评审台账。'],
+      ['自动化测试', 'pytest 17/17 全通过；内置 Peeking Trap / OBF 控险仿真与 SQLite 实验评审台账。'],
     ],
     paylens: [
       ['双数仓与压测', '真 Hive Metastore 3 库 12 表 + 独立应届研究库（双库分治 36,175 + 103,954 条）；108 万 Spark 压测 175.7s（6,147 行/s）。'],

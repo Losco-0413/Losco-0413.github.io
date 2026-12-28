@@ -373,7 +373,7 @@
               </div>
               <div class="lab-badges">
                 <span class="lab-badge lime">v2.4.0</span>
-                <span class="lab-badge green">pytest 26/26</span>
+                <span class="lab-badge green">pytest 28/28</span>
                 <span class="lab-badge blue">site_dw · 10表</span>
               </div>
             </div>
@@ -410,7 +410,7 @@
                 <button type="button" class="lab-pill-btn active" data-retail-fx="CNY">¥ CNY</button>
                 <button type="button" class="lab-pill-btn" data-retail-fx="USD">$ USD</button>
                 <span class="lab-badge green">v2.3.0</span>
-                <span class="lab-badge blue">pytest 19/19</span>
+                <span class="lab-badge blue">pytest 20/20</span>
               </div>
             </div>
             <div class="lab-kpis" id="lab03Kpis"></div>
@@ -450,6 +450,7 @@
                 <button type="button" class="lab-pill-btn" data-ops-sc="normal">常规运营</button>
                 <button type="button" class="lab-pill-btn" data-ops-sc="flash_sale">大促 3×</button>
                 <button type="button" class="lab-pill-btn active" data-ops-sc="fault_refund">故障退单</button>
+                <button type="button" class="lab-pill-btn" id="lab04CopyTicketBtn" title="复制当前场景值班复盘工单 Markdown">复制复盘工单 MD</button>
                 <span class="lab-badge blue">v2.3.0</span>
               </div>
             </div>
@@ -476,7 +477,7 @@
               </div>
               <div class="lab-badges">
                 <span class="lab-badge blue">v2.9.0</span>
-                <span class="lab-badge green">pytest 13/13</span>
+                <span class="lab-badge green">pytest 17/17</span>
                 <span class="lab-badge amber">诚实保留负结果</span>
               </div>
             </div>
@@ -494,6 +495,10 @@
                 <div class="lab-slider-row"><span>偷看次数上限</span><input id="lab05PeeksSlider" type="range" min="1" max="20" step="1" value="10" /><span class="lab-slider-val" id="lab05PeeksVal">10 次</span></div>
                 <div id="lab05PeekChart" class="lab-chart short"></div>
                 <div id="lab05PeekSummary" class="lab-card-foot" style="color:rgba(245,245,247,0.82)"></div>
+                <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:10px;display:flex;flex-direction:column;gap:6px">
+                  <div class="lab-slider-row" style="grid-template-columns:108px 1fr 54px"><span>CUPED 相关系数 ρ</span><input id="lab05CupedSlider" type="range" min="0" max="0.8" step="0.05" value="0.5" /><span class="lab-slider-val" id="lab05CupedVal">0.50</span></div>
+                  <div id="lab05CupedSummary" class="lab-card-foot" style="color:rgba(245,245,247,0.78)"></div>
+                </div>
               </div>
               <div class="lab-card">
                 <div class="lab-card-head">
@@ -735,7 +740,7 @@
   <script src="app.js?v=9.0"></script>
   <script src="apps/echarts.min.js" defer></script>
   <script src="apps/data-bundle.js?v=1.0" defer></script>
-  <script src="apps/portfolio-lab.js?v=1.3" defer></script>
+  <script src="apps/portfolio-lab.js?v=1.4" defer></script>
   <script src="apps/resume-enhancements.js?v=1.4" defer></script>
   <script src="bilal-glass.js?v=7.1" defer></script>
   <script src="liquid-glass.js?v=7.1" defer></script>
