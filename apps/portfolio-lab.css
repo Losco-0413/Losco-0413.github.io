@@ -669,3 +669,26 @@
 .apple-proj-card:not(.featured) .proj-launch-row {
   border-top-color: rgba(15, 23, 42, 0.08);
 }
+
+/* 交互区 1 行“动手试试”轻量操作引导（lab-shell 恒为深色画布，文字保持高对比浅色） */
+.lab-try-cue {
+  margin: 8px 0 0;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: rgba(245, 245, 247, 0.88);
+}
+.lab-try-cue span {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #fff;
+  background: var(--lab-accent, #0071e3);
+}
